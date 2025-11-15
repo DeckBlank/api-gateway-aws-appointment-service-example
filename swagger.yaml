@@ -1,0 +1,109 @@
+openapi: 3.0.3
+info:
+  title: Appointment API
+  version: 1.0.0
+  description: API para manejar citas (appointments)
+
+paths:
+  /appointment:
+    post:
+      summary: Crear una nueva cita
+      operationId: createAppointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                insuredId:
+                  type: string
+                scheduleId:
+                  type: number
+                countryISO:
+                  type: string
+                  enum: ["PE", "CL"]
+              required:
+                - insuredId
+                - scheduleId
+                - countryISO
+      responses:
+        '200':
+          description: Cita creada exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      insuredId:
+                        type: string
+                      scheduleId:
+                        type: number
+                      countryISO:
+                        type: string
+                      status:
+                        type: string
+                      createdAt:
+                        type: string
+                      updatedAt:
+                        type: string
+        '400':
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+
+  /appointment/{insuredId}:
+    get:
+      summary: Obtener todas las citas de un asegurado
+      operationId: getAppointments
+      parameters:
+        - name: insuredId
+          description: ID del asegurado minimo 2 caracteres
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de citas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        insuredId:
+                          type: string
+                        scheduleId:
+                          type: number
+                        countryISO:
+                          type: string
+                        status:
+                          type: string
+                        createdAt:
+                          type: string
+                        updatedAt:
+                          type: string
+        '400':
+          description: Parámetro faltante o inválido
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string

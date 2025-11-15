@@ -1,0 +1,33 @@
+{
+  "name": "api-gateway-aws-appointment-service-example",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha -r ts-node/register ./tests/**/*.spec.ts",
+    "build": "npx serverless package",
+    "deploy": "npx serverless deploy"
+  },
+  "keywords": [],
+  "author": "JLGS",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-eventbridge": "^3.931.0",
+    "@aws-sdk/client-sns": "^3.931.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "aws-sdk": "^2.1692.0",
+    "serverless": "^4.23.0"
+  },
+  "devDependencies": {
+    "@serverless/typescript": "^4.23.0",
+    "@types/aws-lambda": "^8.10.158",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.1",
+    "chai": "^6.2.1",
+    "mocha": "^11.7.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
